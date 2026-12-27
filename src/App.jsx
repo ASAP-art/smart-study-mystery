@@ -71,11 +71,17 @@ export default function App() {
   const [isScanning, setIsScanning] = useState(false);
   const [scanCooldownUntil, setScanCooldownUntil] = useState(0);
   const [nowTs, setNowTs] = useState(() => Date.now());
+  const [hideLandscapeTip, setHideLandscapeTip] = useState(false);
+  const [isTouchDevice] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(hover: none) and (pointer: coarse)')?.matches),
+  );
 
   const toastTimerRef = useRef(null);
   const scanTimerRef = useRef(null);
 
-  const SCAN_COOLDOWN_MS = 5 * 60 * 1000;
+  const SCAN_COOLDOWN_MS = isTouchDevice ? 60 * 1000 : 5 * 60 * 1000;
   const scanCooldownSec = Math.max(0, Math.ceil((scanCooldownUntil - nowTs) / 1000));
 
   useEffect(() => {
@@ -759,15 +765,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen lg:h-dvh lg:overflow-hidden bg-[#0c0b0a] text-stone-100 flex flex-col film-grain">
-      {/* Top HUD (strict single row on desktop) */}
-      <header className="shrink-0 border-b border-stone-800/90 bg-[#141210]/95 backdrop-blur px-4 py-2.5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0 text-xs sm:text-sm font-editorial text-[#d4b475]">
+      {/* Top HUD (strict single row on desktop; 2-row readable layout on <640px mobile) */}
+      <header className="shrink-0 border-b border-stone-800/90 bg-[#141210]/95 backdrop-blur px-3 sm:px-4 py-2 sm:py-2.5">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 min-w-0 text-xs sm:text-sm font-editorial text-[#d4b475]">
             <span className="w-1.5 h-1.5 bg-[#c9a86a] shrink-0" />
             <span className="truncate">{getObjectiveText()}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-1.5 sm:gap-2 shrink-0">
             {/* Help / How to Play Button */}
             <button
               type="button"
@@ -841,7 +847,27 @@ export default function App() {
             </button>
           </div>
         </div>
+        {/* Mobile-only full objective row (zero truncation on 375px screens) */}
+        <div className="sm:hidden mt-2 pt-2 border-t border-stone-800/80 flex items-start gap-2 text-xs font-editorial text-[#d4b475] leading-snug">
+          <span className="w-1.5 h-1.5 bg-[#c9a86a] shrink-0 mt-1.5" />
+          <span>{getObjectiveText()}</span>
+        </div>
       </header>
+
+      {/* Mobile portrait-only dismissible landscape hint */}
+      {!hideLandscapeTip && (
+        <div className="hidden max-sm:portrait:flex items-center justify-between gap-2 px-3 py-1.5 bg-[#1a1612] border-b border-[#c9a86a]/30 text-[11px] text-[#e3c891]">
+          <span>가로 모드로 돌리면 현장을 더 넓고 정확하게 탐색할 수 있습니다.</span>
+          <button
+            type="button"
+            onClick={() => setHideLandscapeTip(true)}
+            aria-label="가로 모드 안내 닫기"
+            className="p-2 -mr-1.5 text-stone-400 hover:text-stone-100 shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="flex-1 min-h-0 max-w-7xl w-full mx-auto px-4 py-2.5 flex flex-col gap-2.5">
@@ -888,7 +914,7 @@ export default function App() {
               onClick={triggerScanPulse}
               title={
                 scanCooldownSec === 0
-                  ? '조사 가능한 지점을 잠시 비춥니다 (단축키: Space · 5분 쿨타임)'
+                  ? `조사 가능한 지점을 잠시 비춥니다 (${isTouchDevice ? '1분 쿨타임' : '단축키: Space · 5분 쿨타임'})`
                   : `단서 훑기 재사용 대기 중 (${formatCooldown(scanCooldownSec)})`
               }
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-sm border text-xs transition tabular-nums ${
@@ -952,7 +978,7 @@ export default function App() {
                       <div className="text-xs font-editorial font-bold text-stone-100 leading-snug">
                         {hs.label}
                       </div>
-                      <div className="text-[11px] text-stone-400 truncate mt-0.5">
+                      <div className="hidden sm:block text-[11px] text-stone-400 truncate mt-0.5">
                         {s?.surfaceRole}
                       </div>
                     </div>
@@ -968,11 +994,8 @@ export default function App() {
           </div>
         )}
 
-        {/* Interactive Room Canvas (strict 16:9 container query fit on desktop) */}
-        <div
-          className="flex-1 min-h-0 flex items-center justify-center"
-          style={{ containerType: 'size' }}
-        >
+        {/* Interactive Room Canvas (strict 16:9 container query fit on desktop; natural aspect-video on mobile) */}
+        <div className="lg:flex-1 lg:min-h-0 lg:[container-type:size] flex items-center justify-center">
           <RoomCanvas
             room={currentRoom}
             puzzles={story.puzzles}

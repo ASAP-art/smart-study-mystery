@@ -170,6 +170,15 @@ body {
   animation: hotspotPulse 0.85s ease-out both;
 }
 
+/* Expand touch hit area slightly on touch-only devices without affecting PC mouse hitboxes */
+@media (hover: none) and (pointer: coarse) {
+  .hotspot-btn::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -107,7 +107,7 @@ export default function RoomCanvas({
               width: `${hs.rect.w}%`,
               height: `${hs.rect.h}%`,
             }}
-            className={`absolute rounded-sm border transition-colors duration-150 flex flex-col items-center justify-center text-center cursor-pointer group ${boxStyle} ${
+            className={`hotspot-btn absolute rounded-sm border transition-colors duration-150 flex flex-col items-center justify-center text-center cursor-pointer group ${boxStyle} ${
               shouldPulse ? 'animate-hotspot-pulse' : ''
             }`}
           >

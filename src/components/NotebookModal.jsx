@@ -69,42 +69,42 @@ export default function NotebookModal({
         className="w-full max-w-3xl max-h-[85vh] flex flex-col rounded-sm bg-[#141210] border border-stone-700 shadow-2xl overflow-hidden animate-pop-in"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-stone-800 bg-[#0c0b0a]">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between px-3 sm:px-5 py-3 sm:py-4 border-b border-stone-800 bg-[#0c0b0a] gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <button
               type="button"
               onClick={() => setMainTab('clues')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-sm text-sm font-bold transition ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-sm text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 mainTab === 'clues'
                   ? 'bg-[#c9a86a] text-[#0c0b0a]'
                   : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
               }`}
             >
-              <BookOpen className="w-4 h-4" />
+              <BookOpen className="hidden sm:inline w-4 h-4" />
               증거 수첩 ({collectedClues.length})
             </button>
             <button
               type="button"
               onClick={() => setMainTab('suspects')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-sm text-sm font-bold transition ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-sm text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 mainTab === 'suspects'
                   ? 'bg-[#c9a86a] text-[#0c0b0a]'
                   : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
               }`}
             >
-              <Users className="w-4 h-4" />
+              <Users className="hidden sm:inline w-4 h-4" />
               인물 수첩 (4)
             </button>
             <button
               type="button"
               onClick={() => setMainTab('casefile')}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-sm text-sm font-bold transition ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-sm text-xs sm:text-sm font-bold whitespace-nowrap transition ${
                 mainTab === 'casefile'
                   ? 'bg-[#c9a86a] text-[#0c0b0a]'
                   : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
               }`}
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="hidden sm:inline w-4 h-4" />
               사건 파일
             </button>
           </div>
@@ -204,7 +204,7 @@ export default function NotebookModal({
                     이 구역에서 수집한 단서가 아직 없습니다.
                   </p>
                   <p className="text-xs text-stone-500">
-                    현장의 오브젝트를 클릭해 단서를 모으거나, 막힐 때는 Space 키로 조사 가능한 지점을 훑어보세요.
+                    현장의 오브젝트를 클릭해 단서를 모으거나, 막힐 때는 [단서 훑기] 버튼으로 조사 가능한 지점을 훑어보세요.
                   </p>
                 </div>
               ) : (

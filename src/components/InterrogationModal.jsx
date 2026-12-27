@@ -465,10 +465,23 @@ export default function InterrogationModal({
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-800">
-                  <span className="text-xs text-stone-400 tabular-nums">
-                    선택 슬롯: <strong className="text-[#d4b475]">{filledCount} / 3</strong>
-                  </span>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2.5 border-t border-stone-800">
+                  <div className="flex items-center justify-between sm:justify-start gap-3">
+                    <span className="text-xs text-stone-400 tabular-nums whitespace-nowrap">
+                      선택 슬롯: <strong className="text-[#d4b475]">{filledCount} / 3</strong>
+                    </span>
+                    <button
+                      type="button"
+                      disabled={filledCount === 0}
+                      onClick={() => {
+                        setSlots([null, null, null]);
+                        setActiveSlotIdx(0);
+                      }}
+                      className="sm:hidden px-2.5 py-1.5 rounded-sm text-xs text-stone-400 hover:text-white hover:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap transition"
+                    >
+                      슬롯 초기화
+                    </button>
+                  </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -477,7 +490,7 @@ export default function InterrogationModal({
                         setSlots([null, null, null]);
                         setActiveSlotIdx(0);
                       }}
-                      className="px-3 py-2 rounded-sm text-xs text-stone-400 hover:text-white hover:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none transition"
+                      className="hidden sm:inline-flex px-3 py-2 rounded-sm text-xs text-stone-400 hover:text-white hover:bg-stone-800 disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap transition"
                     >
                       슬롯 초기화
                     </button>
@@ -485,7 +498,7 @@ export default function InterrogationModal({
                       type="button"
                       disabled={!allFilled || (mode === 'culprit' && trustPoints <= 0)}
                       onClick={handleSubmit}
-                      className={`px-5 py-2 rounded-sm text-sm font-bold transition ${
+                      className={`w-full sm:w-auto px-5 py-2.5 sm:py-2 rounded-sm text-sm font-bold whitespace-nowrap transition ${
                         !allFilled || (mode === 'culprit' && trustPoints <= 0)
                           ? 'bg-stone-800/80 text-stone-500 border border-stone-700 cursor-not-allowed'
                           : mode === 'culprit'
