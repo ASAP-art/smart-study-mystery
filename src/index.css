@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0c0b0a;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  accent-color: #c9a86a;
+}
+
+/* Themed browser scrollbars & focus ring */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a332b #0c0b0a;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: #0c0b0a;
+}
+*::-webkit-scrollbar-thumb {
+  background: #3a332b;
+  border-radius: 2px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #c9a86a;
+}
+
+:focus-visible {
+  outline: 2px solid #c9a86a;
+  outline-offset: 2px;
+}
+
+.font-editorial {
+  font-family: 'Noto Serif KR', Georgia, serif;
+}
+
+/* Subtle 3% analog film grain overlay across the entire viewport */
+.film-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-8px); }
+  30%, 60%, 90% { transform: translateX(8px); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes successPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes vignetteFlash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes cutInSlide {
+  0% { opacity: 0; transform: scale(0.96); letter-spacing: 0.25em; }
+  20% { opacity: 1; transform: scale(1); letter-spacing: 0.12em; }
+  85% { opacity: 1; transform: scale(1); letter-spacing: 0.12em; }
+  100% { opacity: 0; transform: scale(1.02); letter-spacing: 0.16em; }
+}
+
+@keyframes hotspotPulse {
+  0% {
+    border-color: rgba(201, 168, 106, 0);
+    background-color: rgba(201, 168, 106, 0);
+    box-shadow: inset 0 0 0 0 rgba(201, 168, 106, 0);
+  }
+  30% {
+    border-color: rgba(201, 168, 106, 0.72);
+    background-color: rgba(201, 168, 106, 0.12);
+    box-shadow: inset 0 0 18px rgba(201, 168, 106, 0.22);
+  }
+  100% {
+    border-color: rgba(201, 168, 106, 0);
+    background-color: rgba(201, 168, 106, 0);
+    box-shadow: inset 0 0 0 0 rgba(201, 168, 106, 0);
+  }
+}
+
+@keyframes fileSlideIn {
+  0% { opacity: 0; transform: translateX(36px) rotate(1.2deg); }
+  100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(2.3) rotate(-18deg); }
+  65% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+}
+
+@keyframes cardRise {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes snowfall {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.45; }
+  100% { transform: translateY(105vh) translateX(28px); opacity: 0; }
+}
+
+.animate-shake {
+  animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.24s ease-out both;
+}
+
+.animate-success-pulse {
+  animation: successPulse 0.7s ease-out;
+}
+
+.animate-vignette-flash {
+  animation: vignetteFlash 0.85s ease-out forwards;
+}
+
+.animate-cut-in {
+  animation: cutInSlide 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-file-slide {
+  animation: fileSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp-slam {
+  animation: stampSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-card-rise {
+  animation: cardRise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slow-zoom {
+  animation: slowZoom 24s ease-in-out infinite alternate;
+}
+
+.animate-snowfall {
+  animation: snowfall linear infinite;
+}
+
+.animate-hotspot-pulse {
+  animation: hotspotPulse 0.85s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
